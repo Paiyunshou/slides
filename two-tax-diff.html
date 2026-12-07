@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>两税差异 · 一页版需求说明</title>
@@ -89,30 +88,31 @@
     letter-spacing:.1em;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:8px}
 </style>
 
+
 </head>
-<body>
-<div id="stage">
+<body class="">
+<div id="stage" style="transform: translate(-50%, calc(-50% + 0px)) scale(0.850926);">
   <section class="slide">
     <div class="hd">
-      <div class="kick">两税差异<span class="sep">/</span><span class="t2">与出口退税软件对齐需求（一页版）</span></div>
+      <div class="kick">两税差异<span class="sep">/</span><span class="t2">与出口退税软件开发对齐需求（一页版）</span></div>
       <div class="tag">2026-12 · 基于《两税差异》思维导图重画</div>
     </div>
-    <h2>出口的钱经过<em>两个价</em>：增值税认 B 点，所得税认 A 点</h2>
-    <div class="lede">同一笔出口，报关、开票、财务入账、两税申报各取一个价，三个差异就这么来的。软件要做的不是"再报一遍数"，而是把这三点之间的差自动算干净、按征免退拆开、并落到关单号。</div>
+    <h2>保税区出口<em>两个价</em>：增值税认 B 点，所得税认 A 点</h2>
+    <div class="lede">同一期出口，海关数据、税务局数据、所得税收入数据、增值税申报收入数据、开票数据，都不一致。软件要做到提供月度、季度申报必须数据，并能按关单和汇总级生成差异报表。</div>
 
     <div class="body">
       <!-- 左列 -->
       <div class="col">
-        <div class="lbl">一、出口业务与两个价（A 点 / B 点）</div>
+        <div class="lbl">一、综保区出口业务与两个价（A 点 / B 点）</div>
         <div class="canvas">
           <div class="zonein"></div>
           <div class="zones"><span>关内</span><span>关外</span></div>
           <div class="flow">
             <div class="frow">
               <div class="box">1000能源</div>
-              <div class="conn hot"><span>B · 报关出口价</span></div>
+              <div class="conn hot"><span>B · 报关出口FOB价</span></div>
               <div class="box">综保区</div>
-              <div class="conn"><span>A · 出区成交总价</span></div>
+              <div class="conn"><span>A · 出区CIF成交总价</span></div>
               <div class="box o">客户</div>
             </div>
             <div class="frow">
@@ -137,23 +137,23 @@
           </ul>
           <h4 style="margin-top:9px"><span class="m">CIT</span>营业收入（A 点口径）</h4>
           <ul>
-            <li>其中「自营出口收入」按关单导入，含内销／外销两条线</li>
-            <li>收入确认按会计准则（安调拆分），<span class="hl">与开票、报关都不同期</span></li>
+            <li>收入确认按会计准则，<span class="hl">与开票、报关都不同期</span></li>
+            <li>其中「自营出口收入」财务可按关单导入</li>
           </ul>
         </div>
       </div>
 
       <!-- 右列 -->
       <div class="col">
-        <div class="lbl">三、要解决的三个差异</div>
+        <div class="lbl">三、要解决三个层次差异</div>
 
         <div class="d"><span class="no"></span>
-          <h3><i>①</i>税务出口 B 点 vs 财务出口 A 点</h3>
+          <h3><i>①</i>季度所得税申报差异：税务出口 B 点 vs 财务出口 A 点+税务出口数据vs财务出口数据</h3>
           <div class="vs">
             <div><span class="k">财务 / 所得税</span>A 点成交总价（关单导入）</div>
             <div><span class="k">税务系统 / 报关</span>B 点进综保区 FOB</div>
           </div>
-          <p>差额来源固定：<b>综保区进出价差 + 运保费 + 币制折算</b>。<em>现在标准版软件只比年度总额，不给差在哪一票。</em>要做的是按关单号逐票对，差在哪个字段（成交方式／运费／保费）能标出来。</p>
+          <p>AB点差额来源固定：<b>综保区进出价差 + 运保费 + 币制折算</b>。<em>进出综保区关单不一一对应。</em><span><font color="#a8412b">目前标准版软件提供海关数据vs税务局数据vs开票数据差异，但</font><font color="#000000" face="Helvetica"><span style="font-size: 14px; text-wrap-mode: nowrap;">远景开票数据≠外销收入（开票和收入确认分离），收入数据提供导入接口，财务可以导入</span></font></span></p>
         </div>
 
         <div class="d"><span class="no"></span>
@@ -162,7 +162,7 @@
             <div><span class="k">VAT 申报</span>账上出口收入 + 倒算未开票</div>
             <div><span class="k">海关数据</span>报关单 FOB 汇总</div>
           </div>
-          <p>现状是<em>按账上出口收入申报、用总数倒算未开票收入</em>，既对不上关单，也拆不出征／免／退。<b>方向：增值税出口收入直接按海关数据取数</b>，月度自动比对，未开票收入按 B 点自动出数。</p>
+          <p>现状是<em>按账上出口收入申报、用总数倒算未开票收入</em>，对不上关单。<b>方向：增值税出口收入直接按海关数据取数</b>，月度自动比对，未开票收入按出口收入-开票收入倒算。</p>
         </div>
 
         <div class="d"><span class="no"></span>
@@ -171,7 +171,7 @@
             <div><span class="k">VAT 出口收入</span>按海关数据取数（B 点）</div>
             <div><span class="k">CIT 外销收入</span>按关单导入（A 点）</div>
           </div>
-          <p>两个口径都做实之后，差异才是<b>可解释的</b>：口径差（A−B）＋ 申报差（②）＋ 收入确认时点差（预开票／安调跨期）。季度出差异表，年度出差异说明。</p>
+          <p>两个口径都做实之后，差异<b>可解释</b>：口径差（A−B）＋ 申报差（②）＋ 收入确认时点差（已出口未确认财务收入）。季度出差异表，年度出差异说明。</p>
         </div>
       </div>
     </div>
@@ -186,7 +186,7 @@
         </ol>
       </div>
       <div>
-        <span class="k">内销侧 —— 只展示，不要求软件解决</span>
+        <span class="k">内销侧差异 —— 不要求软件解决</span>
         <div class="show">处置固定资产和无形资产 · 转让金融商品 · 财政补贴 · 视同销售 · 预开票。<b>两税差异汇总表里留一块内销差异栏，数据靠人工台账导入即可。</b></div>
       </div>
     </div>
@@ -194,7 +194,7 @@
     <div class="policy">
       <b>政策依据：</b>《增值税法》（2026-01-01 施行）及《增值税法实施条例》（国令第 826 号，同日施行，第 41 条：报关出口日期早于纳税义务发生时间的，以报关出口当日为纳税义务发生时间）；国家税务总局 2026 年第 6 号公告及新版《增值税及附加税费申报表》（附列资料一 增设附 1《未开具发票销售情况明细》，免抵退／免退税／免税分行填报、未开票按本期新增与补开冲减分开）；企业所得税月（季）度预缴申报表 A 类第 1 行「营业收入」。
     </div>
-    <div class="ft"><span><a href="./index.html" style="color:var(--cobalt);text-decoration:none">← 返回目录</a> · 两税差异 · 需求讨论用</span><span>2026-12-07 · 单页</span></div>
+    <div class="ft"><span><a href="./index.html" style="color:var(--cobalt);text-decoration:none">← 返回目录</a> · 两税差异 · 需求讨论用</span><span>2026-12-07 · paiyunshou</span></div>
   </section>
 </div>
 
@@ -207,5 +207,7 @@
     document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
 </script>
 
-</body>
-</html>
+
+
+
+</body></html>
