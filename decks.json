@@ -9,12 +9,6 @@
    "status": "done"
   },
   {
-   "t": "两税差异 · 出口退税软件需求（A 点 / B 点）",
-   "m": "REQUIREMENTS · 2026.12 · 1 PAGE",
-   "href": "https://paiyunshou.github.io/slides/two-tax-diff.html",
-   "status": "done"
-  },
-  {
    "t": "投融资 · 公司扩张涉税",
    "m": "FINANCING · 2026.11 · 12 PAGES",
    "href": "https://paiyunshou.github.io/slides/financing-capital-increase.html",
@@ -72,6 +66,12 @@
    "t": "对外支付涉税判断 · 三步定税",
    "m": "JUDGEMENT · 2026.11 · 3 PAGES",
    "href": "https://paiyunshou.github.io/slides/outbound-payment-tax.html",
+   "status": "done"
+  },
+  {
+   "t": "两税差异 · 出口退税软件需求（A 点 / B 点）",
+   "m": "REQUIREMENTS · 2026.12 · 1 PAGE",
+   "href": "https://paiyunshou.github.io/slides/two-tax-diff.html",
    "status": "done"
   }
  ],
