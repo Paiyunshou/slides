@@ -1,11 +1,17 @@
 {
- "updated": "2026-11-20",
- "total": 11,
+ "updated": "2026-12-07",
+ "total": 12,
  "recent": [
   {
    "t": "战略 · 公司设立股权架构考量",
    "m": "STRATEGY · 2026.11 · 7 PAGES",
    "href": "https://paiyunshou.github.io/slides/strategy-equity-design.html",
+   "status": "done"
+  },
+  {
+   "t": "两税差异 · 出口退税软件需求（A 点 / B 点）",
+   "m": "REQUIREMENTS · 2026.12 · 1 PAGE",
+   "href": "https://paiyunshou.github.io/slides/two-tax-diff.html",
    "status": "done"
   },
   {
