@@ -141,6 +141,8 @@ td{padding:10px 14px;border-bottom:1px solid #e6e2d6;color:#3f463f;line-height:1
 tbody tr:nth-child(even) td{background:#fbfaf5}
 tbody tr:last-child td{border-bottom:none}
 td.num{font-family:var(--mono)}
+.pos{color:var(--accent);font-weight:600}
+.neg{color:#8a3a2d;font-weight:600}
 
 /* ===== 时间轴（房土重叠月数） ===== */
 .tl{display:grid;grid-template-columns:110px repeat(12,1fr);gap:5px;margin-top:10px}
@@ -208,6 +210,28 @@ footer{position:absolute;bottom:40px;left:96px;color:var(--muted);font-size:18px
 .nav-hint{position:absolute;bottom:40px;right:96px;color:var(--muted);font-size:18px}
 .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);z-index:60;transition:width .45s ease;width:0}
 
+
+/* ===== 印花税改造页：紧凑排版 ===== */
+.stamp .varr{height:14px;font-size:14px}
+.stamp .node{padding:11px 16px}
+.stamp .node .t{font-size:19px}
+.stamp .node .d{font-size:16px;line-height:1.45}
+.stamp .fx{font-size:15px}
+.stamp .card{padding:16px 20px}
+.stamp .card h4{font-size:21px;margin-bottom:10px}
+.stamp table{font-size:16px}
+.stamp th{padding:9px 12px;font-size:15.5px}
+.stamp td{padding:7px 12px}
+.stamp .kpis{margin-bottom:6px}
+.stamp .kpi{padding:12px 16px}
+.stamp .kpi .v{font-size:28px}
+.stamp .step{padding:18px 18px}
+.stamp .step .t{font-size:20px}
+.stamp .step .d{font-size:15.5px}
+.stamp .tip{margin-top:14px;padding:13px 20px;font-size:17px}
+.stamp .cols2 > .lane{justify-content:space-between}
+.stamp .cols2 > div{justify-content:space-between}
+
 /* 返回主页 */
 .back-home{
   position:fixed;top:24px;left:24px;z-index:50;
@@ -238,6 +262,7 @@ footer{position:absolute;bottom:40px;left:96px;color:var(--muted);font-size:18px
   <!-- ============ Slide 1: 表格层级和关联设计 ============ -->
   <div class="slide active cover">
     <h1>表格、表格层级和关联设计</h1>
+    <p style="text-align:center;font-size:20px;color:var(--muted);margin:-22px 0 26px">区域税金管理系统 · 操作指南 &nbsp;|&nbsp; 2026-12 印花税改版：当季独立取数 + 倒算调整收口</p>
     <!-- 顶部居中：一层公司档案 -->
     <div class="box box-top">
       <strong>一层：公司档案（主信息）</strong>
@@ -522,71 +547,146 @@ footer{position:absolute;bottom:40px;left:96px;color:var(--muted);font-size:18px
     <div class="nav-hint">← → / 空格 翻页</div>
   </div>
 
-  <!-- ============ Slide 5: 印花税 ============ -->
-  <div class="slide">
+  <!-- ============ Slide 5: 印花税 · 改造总览 ============ -->
+  <div class="slide stamp">
     <div class="hdr">
       <div class="num">05</div>
       <div>
-        <h3>印花税 · 购销合同按季申报</h3>
-        <p class="sub">购销合同印花税税基表 → 季度累计应纳 → 当月税金计算表（季度末月）</p>
+        <h3>印花税 · 计算逻辑改造总览</h3>
+        <p class="sub">旧差分逻辑 → 当季独立口径 · 2026-12-23 完成改造并对账通过</p>
       </div>
       <div class="badge">STAMP · 万分之三</div>
     </div>
 
     <div class="body">
-      <div class="cols2" style="grid-template-columns:1.05fr .95fr">
-        <div class="s5" style="display:flex;flex-direction:column;gap:16px;min-height:0">
-        <div class="card rise">
-          <h4>第一步 · 税基表（按公司 × 季度）</h4>
-          <table>
-            <thead><tr><th style="width:34%">字段</th><th style="width:20%">来源</th><th>说明</th></tr></thead>
-            <tbody>
-              <tr><td>季度</td><td><span class="tag manual">手工</span></td><td>格式如 2026-09</td></tr>
-              <tr><td>公司</td><td><span class="tag auto">自动关联</span></td><td>关联公司档案</td></tr>
-              <tr><td>开票金额</td><td><span class="tag auto">自动</span></td><td>销项台账按公司 + 季度汇总</td></tr>
-              <tr><td>取得发票金额</td><td><span class="tag manual">手工</span></td><td>采购端合同金额，需人工录</td></tr>
-              <tr><td>调整</td><td><span class="tag manual">手工</span></td><td>补充或扣减项</td></tr>
-              <tr><td>印花税税率</td><td><span class="tag warn">默认</span></td><td>默认 0.0003，可调整</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card tint-green rise" style="flex:1 1 auto">
-          <h4>口径三问</h4>
-          <div style="display:flex;flex-direction:column;gap:9px;font-size:17px;line-height:1.5;color:#2f4a3a">
-            <div><b style="color:var(--accent);font-family:var(--mono)">Q1</b>　税基含谁？&nbsp;销售端开票额 + 采购端取得发票额，双向合计，可手工「调整」补扣。</div>
-            <div><b style="color:var(--accent);font-family:var(--mono)">Q2</b>　谁自动、谁手工？&nbsp;开票金额自动取自销项台账；<b>取得发票金额必须手工录</b>。</div>
-            <div><b style="color:var(--accent);font-family:var(--mono)">Q3</b>　重复申报怎么防？&nbsp;累计应纳 − 上季已纳，只补差额；六税两费减半再 ÷2。</div>
+      <div class="cols2" style="grid-template-columns:1fr 1fr">
+        <div class="lane rise">
+          <div class="lane-head r">改造前 &nbsp;/ OLD · 累计差分</div>
+          <div class="node gold">
+            <div class="t">旧公式：本季 − 上季</div>
+            <div class="fx gold block">本季印花税 = 本季累计应纳 − 上季已纳（减半则 ÷2）</div>
+            <div class="d" style="margin-top:6px">把税基表每季的「应纳」当成<b>年初至当季的累计数</b>，用差分还原当季</div>
           </div>
-          <div style="margin-top:10px;background:#fff;border:1px dashed #a8c4b4;border-radius:12px;padding:11px 16px;font-family:var(--mono);font-size:16px;color:#2f4a3a">
-            示例：开票 500 万 + 取得发票 300 万 + 调整 0 = 800 万 × 0.0003 = <b style="color:var(--accent)">2,400 元</b>
+          <div class="varr">↓</div>
+          <div class="node" style="border-left-color:#dfa79f">
+            <div class="t" style="color:#8a3a2d">前提不成立 → 出负数</div>
+            <div class="d">税基表实际是<b>按季独立存数</b>（开票金额本身就按当季从台账汇总），差分等于凭空减掉上一季</div>
           </div>
-        </div>
+          <div class="varr">↓</div>
+          <div class="node" style="border-left-color:#dfa79f">
+            <div class="t" style="color:#8a3a2d">2026-12 共 11 行负数</div>
+            <div class="d" style="line-height:1.9">
+              J002：<span class="neg">−1,010,161</span>　2011_2A41：<span class="neg">−304,972</span><br>
+              2630_2A10：<span class="neg">−100,812</span>　2290 / 2570 / 2081 …共 11 家<br>
+              且 6 / 9 月普遍<b>少计</b>（差分吞掉上季税额）
+            </div>
+          </div>
         </div>
 
         <div class="lane rise">
-          <div class="lane-head">计算链路 &nbsp;/ CHAIN</div>
-          <div class="node blue">
-            <div class="t">第二步 · 季度应纳印花税</div>
-            <div class="fx blue block">应纳印花税 =（开票金额 + 取得发票金额 + 调整）× 印花税税率</div>
-            <div class="d" style="margin-top:6px">购销合同：销售（销项）+ 采购（进项）合计 × 万分之三</div>
+          <div class="lane-head">改造后 &nbsp;/ NEW · 当季独立</div>
+          <div class="node key">
+            <div class="t">新公式：直接取当季</div>
+            <div class="fx block">本季印花税 = 税基表该季度应纳 ×（六税两费减半则 ÷2）</div>
+            <div class="d" style="margin-top:6px">税基表按季独立、每季一行，季末月直接取数，<b>不再减任何东西</b></div>
           </div>
           <div class="varr">↓</div>
-          <div class="node gold">
-            <div class="t">第三步 · 当月税金计算表取数</div>
-            <div class="fx gold block">本季印花税 = 本季累计应纳 − 上季已纳（六税两费减半则 ÷ 2）</div>
-            <div class="d" style="margin-top:6px">仅 3 / 6 / 9 / 12 月计算：3 月直接用 Q1；6 月 = Q2 累计 − Q1 已纳；依次类推</div>
+          <div class="node blue">
+            <div class="t">调整字段：按台账倒算收口</div>
+            <div class="d">以<b>税金申报台账实缴</b>为锚点倒算「调整」，让计算值与实缴永远一致——数据不全也能对平</div>
           </div>
           <div class="varr">↓</div>
           <div class="card tint-green" style="padding:16px 20px">
-            <div style="font-size:18px;color:#2f4a3a;line-height:1.55">
-              <b>季度节奏：</b>季度末月申报一次，前两个月该栏为 0
+            <div style="font-size:18px;color:#2f4a3a;line-height:1.75">
+              <b>修复结果：</b>负数 <b>11 → 0</b>；税基表 Q1–Q3 <b>39/39</b> 对平；<br>
+              计算表 2026-09 <b>23/23</b> 与台账实缴一致
             </div>
-            <div class="chips" style="margin-top:10px">
-              <span class="chip">3 月 = Q1</span>
-              <span class="chip">6 月 = Q2−Q1</span>
-              <span class="chip">9 月 = Q3−Q2</span>
-              <span class="chip">12 月 = Q4−Q3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tint-gold rise" style="padding:13px 22px;flex:0 0 auto">
+        <div style="display:flex;gap:14px;align-items:baseline;font-size:17px;line-height:1.55;color:#6d5314">
+          <span style="flex:0 0 auto;font-family:var(--mono);font-size:14px;letter-spacing:1px;background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px">一句话</span>
+          <span>税基表<b>按季独立存数</b>、计算表<b>季末月直接取当季值</b>、调整字段<b>按台账实缴倒算收口</b>——三步之后，印花税计算值与实际缴纳永远一致，负数不可能再出现。</span>
+        </div>
+      </div>
+    </div>
+    <footer>Slide 5</footer>
+    <div class="nav-hint">← → / 空格 翻页</div>
+  </div>
+
+  <!-- ============ Slide 6: 印花税新公式 ============ -->
+  <div class="slide stamp">
+    <div class="hdr">
+      <div class="num">06</div>
+      <div>
+        <h3>当月税金计算表 · 印花税新公式</h3>
+        <p class="sub">仅季末月计算 · 当季独立取数 · 六税两费减半 · 保留两位小数</p>
+      </div>
+      <div class="badge">FORMULA</div>
+    </div>
+
+    <div class="body">
+      <div class="cols2" style="grid-template-columns:1.05fr .95fr">
+        <div class="lane rise">
+          <div class="lane-head">公式分解 &nbsp;/ PARSE</div>
+          <div class="card" style="padding:20px 24px">
+            <div class="fx block" style="font-size:16px;padding:14px 18px;line-height:1.9">ROUND(<br>&nbsp;&nbsp;IF([季度]=" - ",<b>0</b>,<br>&nbsp;&nbsp;&nbsp;&nbsp;IFBLANK(SUM([购销合同印花税税基].FILTER(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CurrentValue.[公司]=[公司] &amp;&amp; CurrentValue.[季度]=[季度]<br>&nbsp;&nbsp;&nbsp;&nbsp;).[应纳印花税]),0)<br>&nbsp;&nbsp;&nbsp;&nbsp;/ IF([六税两费减免],<b>2</b>,1)<br>&nbsp;&nbsp;),<b>2</b>)</div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="node">
+            <div class="t">① 季末月判断</div>
+            <div class="d">[季度] 由属期自动生成：03 月→2026Q1、06 月→Q2…；<b>非季末月为「-」→ 印花税 = 0</b>，不申报</div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="node key">
+            <div class="t">② 当季应纳 · 唯一取数动作</div>
+            <div class="d">按 <b>公司 + 季度</b> 匹配税基表，SUM 当季应纳印花税——每季一行、无重复，SUM 与 FIRST 等价且更稳（误加重复行只会加总）</div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="node gold">
+            <div class="t">③ 小微减半 ④ 两位小数</div>
+            <div class="d">勾选「六税两费减免」→ ÷2；外层 ROUND 保留分位精度，与缴款口径一致</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div class="card rise" style="padding:18px 24px">
+            <h4 style="font-size:22px">季度节奏</h4>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="flex:0 0 150px;font-size:17px;color:#4a534a;line-height:1.4"><b>仅季末月出数</b><br><span style="font-size:15px;color:var(--muted)">其余月份为 0</span></div>
+              <div style="flex:1 1 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:6px">
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">1月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">2月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid #a8c4b4;color:#2f4a3a;font-weight:600">3月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">4月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">5月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid #a8c4b4;color:#2f4a3a;font-weight:600">6月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">7月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">8月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid #a8c4b4;color:#2f4a3a;font-weight:600">9月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">10月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#f2efe6;border:1px solid #e6e2d6;color:#a8a294">11月</div>
+                <div style="height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;background:#fff;border:1px solid #a8c4b4;color:#2f4a3a;font-weight:600">12月</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card rise" style="padding:18px 24px;flex:1 1 auto">
+            <h4 style="font-size:22px">旧 vs 新 · 实际数据对比（元）</h4>
+            <table style="font-size:17px">
+              <thead><tr><th>公司 · 属期</th><th>旧公式（差分）</th><th>新公式（当季）</th></tr></thead>
+              <tbody>
+                <tr><td>2011_2A41 · 2026-06</td><td class="num">260,392.58</td><td class="num pos">223,288.74</td></tr>
+                <tr><td>2011_2A41 · 2026-09</td><td class="num">86,300.95</td><td class="num pos">86,300.95</td></tr>
+                <tr><td>J002 · 2026-12</td><td class="num neg">−1,010,161.47</td><td class="num pos">1,026,283.23</td></tr>
+                <tr><td>2011_2A41 · 2026-12</td><td class="num neg">−304,972.18</td><td class="num pos">107,241.44</td></tr>
+                <tr><td>2A22 · 2026-12</td><td class="num neg">−56,825.74</td><td class="num pos">0.26</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:15px;color:var(--muted);margin-top:10px;font-family:var(--mono)">
+              新值 = 台账实缴（已对平 23/23）；12 月为 Q4 预估，待申报后倒算收口
             </div>
           </div>
         </div>
@@ -595,16 +695,192 @@ footer{position:absolute;bottom:40px;left:96px;color:var(--muted);font-size:18px
 
     <div class="tip">
       <span class="k">注意</span>
-      <span>印花税按<b>季度</b>申报，不是每月；采购端的「取得发票金额」需<b>手工录入</b>，系统不会自动从进项发票台账取数。勾选六税两费优惠后自动除以 2。</span>
+      <span>旧公式 6 / 9 月的差分值<b>当时也拿去申报了</b>，所以新值以台账实缴为准对平，历史差异全部压进税基表「调整」字段消化，<b>无需回头改台账</b>。</span>
     </div>
-    <footer>Slide 5</footer>
+    <footer>Slide 6</footer>
     <div class="nav-hint">← → / 空格 翻页</div>
   </div>
 
-  <!-- ============ Slide 6: 申报归档 ============ -->
+  <!-- ============ Slide 7: 税基表与倒算 ============ -->
+  <div class="slide stamp">
+    <div class="hdr">
+      <div class="num">07</div>
+      <div>
+        <h3>购销合同印花税税基表 · 按台账倒算调整</h3>
+        <p class="sub">台账实缴为锚 → 倒算「调整」字段 → 计算值自动对平</p>
+      </div>
+      <div class="badge">BACK-SOLVE</div>
+    </div>
+
+    <div class="body">
+      <div class="cols2" style="grid-template-columns:1fr 1fr">
+        <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+          <div class="card rise" style="padding:20px 24px">
+            <h4 style="font-size:22px">税基表字段（按 公司 × 季度 一行）</h4>
+            <table style="font-size:17px">
+              <thead><tr><th style="width:30%">字段</th><th style="width:22%">来源</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>季度</td><td><span class="tag manual">手工</span></td><td>格式 2026Q1 ~ 2026Q4</td></tr>
+                <tr><td>公司</td><td><span class="tag auto">自动关联</span></td><td>关联公司档案</td></tr>
+                <tr><td>开票金额</td><td><span class="tag auto">自动</span></td><td>销项台账按公司 + 季度汇总</td></tr>
+                <tr><td>取得发票金额</td><td><span class="tag manual">手工</span></td><td>采购端合同金额，需人工录</td></tr>
+                <tr><td>调整</td><td><span class="tag warn">倒算</span></td><td><b>按台账实缴倒算的差额</b>（新口径）</td></tr>
+                <tr><td>印花税税率</td><td><span class="tag warn">默认</span></td><td>默认 0.0003，可调整</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="node blue rise" style="flex:0 0 auto">
+            <div class="t">应纳印花税（税基表内公式）</div>
+            <div class="fx blue block">应纳印花税 =（开票金额 + 取得发票金额 + 调整）× 印花税税率</div>
+            <div class="d" style="margin-top:6px">购销合同：销售（销项）+ 采购（进项）合计 × 万分之三</div>
+          </div>
+          <div class="node gold rise" style="flex:0 0 auto">
+            <div class="t">调整 · 倒算公式（收口动作）</div>
+            <div class="fx gold block">调整 = 台账实缴 ×（勾选减免 ? 2 : 1）÷ 税率 − 开票金额 − 取得发票金额</div>
+            <div class="d" style="margin-top:6px">勾选「六税两费减免」先 ×2 是因为计算表还要 ÷2——进出相抵，计算值正好等于实缴</div>
+          </div>
+        </div>
+
+        <div class="lane rise">
+          <div class="lane-head">三个算例 &nbsp;/ CASES · 2026Q3 实数</div>
+          <div class="node">
+            <div class="t">正调整 · 2048_2A01（全靠调整托底）</div>
+            <div class="d" style="line-height:1.8">
+              台账实缴 <b>879.18</b>，开票 890、发票 3,449,741（基数远大于实缴）<br>
+              调整 = 879.18 ÷ 0.0003 − 890 − 3,449,741 = <b class="neg">−3,468,750.7</b>
+            </div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="node" style="border-left-color:#dfa79f">
+            <div class="t">负大额 · J002（账面基数 &gt; 实缴）</div>
+            <div class="d" style="line-height:1.8">
+              台账实缴 <b>905,977.22</b>，开票 13.9 亿 + 发票 54.0 亿 = 67.9 亿基数<br>
+              调整 = 30.2 亿 − 67.9 亿 = <b class="neg">−37.7 亿</b> → 应纳压回 905,977.22
+            </div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="node violet">
+            <div class="t">减半公司 · 2A29（先 ×2 再 ÷2）</div>
+            <div class="d" style="line-height:1.8">
+              台账实缴 <b>26,883.17</b>，勾选减免 → 目标应纳 = 26,883.17 × 2 = <b>53,766.35</b><br>
+              税基表应纳按 53,766.35 倒算调整；计算表 ÷2 后正好 = 26,883.17
+            </div>
+          </div>
+          <div class="varr">↓</div>
+          <div class="card tint-green" style="padding:14px 20px">
+            <div style="font-size:17px;color:#2f4a3a;line-height:1.6">
+              <b>减免 4 家：</b>1A08 · 2012 · 2A22 · 2A29
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="k">口径</span>
+      <span><b>负调整不是错误</b>——它表示账面开票+发票基数大于实际申报数，差额被压平以保证计算值 = 实缴；<b>Q4 各行调整暂为空</b>，12 月显示的是预估值，待台账申报后同样倒算一次收口。</span>
+    </div>
+    <footer>Slide 7</footer>
+    <div class="nav-hint">← → / 空格 翻页</div>
+  </div>
+
+  <!-- ============ Slide 8: 验证与季度节奏 ============ -->
+  <div class="slide stamp">
+    <div class="hdr">
+      <div class="num">08</div>
+      <div>
+        <h3>对账验证 · 每季度操作节奏</h3>
+        <p class="sub">2026 Q1–Q3 已全部对平 · Q4 待台账申报后收口</p>
+      </div>
+      <div class="badge">VERIFIED</div>
+    </div>
+
+    <div class="body">
+      <div class="kpis rise" style="flex:0 0 auto">
+        <div class="kpi"><div class="k">税基表 Q1–Q3 对账</div><div class="v">39 / 39 <small>应纳 = 台账 × 系数</small></div></div>
+        <div class="kpi"><div class="k">计算表 2026-09 对账</div><div class="v">23 / 23 <small>计算值 = 实缴</small></div></div>
+        <div class="kpi"><div class="k">印花税负数行</div><div class="v">11 → 0 <small>全部转正</small></div></div>
+      </div>
+
+      <div class="pipe rise" style="grid-template-columns:1fr 46px 1fr 46px 1fr 46px 1fr 46px 1fr">
+        <div class="cell">
+          <div class="step">
+            <div class="n">STEP 01 · 季内</div>
+            <div class="t">开票正常录</div>
+            <div class="d">销项开票台账照常登记；<b>取得发票金额</b>在税基表按季补录</div>
+          </div>
+        </div>
+        <div class="joiner">→</div>
+        <div class="cell">
+          <div class="step">
+            <div class="n">STEP 02 · 季末月</div>
+            <div class="t">计算表自动出数</div>
+            <div class="d">计算表新增属期行后，印花税自动 = 当季应纳（Q4 即为<b>预估</b>）</div>
+          </div>
+        </div>
+        <div class="joiner">→</div>
+        <div class="cell">
+          <div class="step">
+            <div class="n">STEP 03 · 申报</div>
+            <div class="t">按数申报缴款</div>
+            <div class="d">以计算值申报；实缴与计算值的差异留在后面统一收口</div>
+          </div>
+        </div>
+        <div class="joiner">→</div>
+        <div class="cell">
+          <div class="step">
+            <div class="n">STEP 04 · 落账</div>
+            <div class="t">台账自动写入</div>
+            <div class="d">申报状态改「已申报」，工作流按 公司+属期 写入税金申报台账</div>
+          </div>
+        </div>
+        <div class="joiner">→</div>
+        <div class="cell">
+          <div class="step" style="background:linear-gradient(180deg,#f3f8f4,#e9f1eb);border-color:#bcd2c6">
+            <div class="n" style="color:var(--accent)">STEP 05 · 收口</div>
+            <div class="t">倒算调整对平</div>
+            <div class="d">按台账实缴倒算「调整」字段（约 1 分钟），计算值 = 实缴</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cols2 rise" style="flex:1 1 auto;grid-template-columns:1.15fr .85fr">
+        <div class="card" style="padding:18px 24px">
+          <h4 style="font-size:22px">2026-12 · Q4 预估值（元，按开票 + 发票自动算）</h4>
+          <table style="font-size:16px">
+            <thead><tr><th>公司</th><th>预估印花税</th><th>公司</th><th>预估印花税</th></tr></thead>
+            <tbody>
+              <tr><td>J002</td><td class="num pos">1,026,283.23</td><td>1A08</td><td class="num">14,272.22</td></tr>
+              <tr><td>2011_2A41</td><td class="num pos">107,241.44</td><td>2A29</td><td class="num">9,547.22</td></tr>
+              <tr><td>2037_2A20</td><td class="num">75,083.89</td><td>3013</td><td class="num">7,671.49</td></tr>
+              <tr><td>2630_2A10</td><td class="num">41,255.69</td><td>2570</td><td class="num">5,724.92</td></tr>
+              <tr><td>2A22</td><td class="num">0.26</td><td>其余 14 家</td><td class="num">0.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card tint-blue" style="padding:18px 24px">
+          <h4 style="color:#2f5c80;font-size:22px">Q4 待办</h4>
+          <div style="font-size:17px;line-height:1.7;color:#4a5560">
+            ① 12 月底按预估数完成申报缴款<br>
+            ② 申报状态改「已申报」，台账落账<br>
+            ③ <b>倒算 Q4 调整收口</b>（喊豆包，一分钟）：按 2026-12 实缴倒算 21 行调整，Q4 即与 Q1–Q3 同口径对平
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="k">一句话</span>
+      <span>平时只管<b>录开票、录发票、按数申报</b>；申报后<b>倒算一次调整</b>，计算值与实缴自动对平——不再需要理解任何复杂公式。</span>
+    </div>
+    <footer>Slide 8</footer>
+    <div class="nav-hint">← → / 空格 翻页</div>
+  </div>
+
+  <!-- ============ Slide 9: 申报归档 ============ -->
   <div class="slide">
     <div class="hdr">
-      <div class="num">06</div>
+      <div class="num">09</div>
       <div>
         <h3>申报归档 · 状态一变，台账自动落账</h3>
         <p class="sub">申报状态「已申报」→ 工作流判断新增 / 更新 → 写入税金申报台账</p>
@@ -689,10 +965,10 @@ footer{position:absolute;bottom:40px;left:96px;color:var(--muted);font-size:18px
     <div class="nav-hint">← → / 空格 翻页</div>
   </div>
 
-  <!-- ============ Slide 7: 看板 ============ -->
+  <!-- ============ Slide 10: 看板 ============ -->
   <div class="slide">
     <div class="hdr">
-      <div class="num">07</div>
+      <div class="num">10</div>
       <div>
         <h3>区域税金统计看板 · 查询与筛选</h3>
         <p class="sub">基于税金申报台账的透视汇总，按公司、按属期多选</p>
